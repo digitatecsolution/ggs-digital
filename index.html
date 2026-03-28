@@ -1090,8 +1090,195 @@ footer {
 }
 .reveal.up { opacity:1; transform:translateY(0); }
 
-/* HOW IT WORKS GRID — desktop default */
-.how-grid { grid-template-columns:repeat(3,1fr); }
+/* ══════════════════════════════════════════
+   SEMANTIC SECTION CLASSES
+   Replaces all inline styles — fully responsive
+══════════════════════════════════════════ */
+
+/* Section headings */
+.sec-h2 {
+  font-family:'Syne',sans-serif;
+  font-size:clamp(26px,5vw,56px);
+  font-weight:800;
+  letter-spacing:-0.02em;
+  line-height:1.05;
+  margin-top:14px;
+  color:var(--white);
+}
+.sec-h2-lg {
+  font-family:'Syne',sans-serif;
+  font-size:clamp(26px,5.5vw,62px);
+  font-weight:800;
+  letter-spacing:-0.02em;
+  line-height:1.05;
+  margin-top:16px;
+  color:var(--white);
+}
+.sec-h2-sm {
+  font-family:'Syne',sans-serif;
+  font-size:clamp(24px,4.5vw,48px);
+  font-weight:800;
+  letter-spacing:-0.01em;
+  line-height:1.1;
+  margin-top:14px;
+  color:var(--white);
+}
+.sec-p {
+  font-size:15px;
+  color:var(--muted);
+  line-height:1.7;
+  margin-top:12px;
+}
+.sec-p-lg {
+  font-size:15px;
+  color:var(--muted);
+  line-height:1.7;
+  margin-top:14px;
+  max-width:560px;
+}
+.sec-center { text-align:center; }
+.sec-center .label { justify-content:center; }
+.sec-center .sec-p,
+.sec-center .sec-p-lg { margin-left:auto; margin-right:auto; }
+
+/* Price amount row — prevent overflow on mobile */
+.price-amount-row {
+  display:flex;
+  align-items:baseline;
+  gap:4px;
+  margin-bottom:8px;
+  flex-wrap:wrap;
+}
+
+/* ── HOW IT WORKS SECTION ── */
+.how-section {
+  padding:100px 0;
+  background:var(--ink-2);
+  border-top:1px solid var(--faint);
+  position:relative;
+  overflow:hidden;
+}
+.how-glow {
+  position:absolute;
+  top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  width:700px; height:400px;
+  background:radial-gradient(ellipse,rgba(0,212,170,0.05),transparent 70%);
+  pointer-events:none;
+}
+.how-grid {
+  grid-template-columns:repeat(3,1fr);
+  display:grid;
+  gap:3px;
+  background:var(--faint);
+  margin-top:52px;
+}
+.how-card {
+  background:var(--ink-3);
+  padding:36px 28px;
+  position:relative;
+  overflow:hidden;
+  transition:background .2s;
+}
+.how-card:hover { background:var(--ink-4); }
+.how-card-teal { border-top:3px solid var(--teal); }
+.how-card-lime { border-top:3px solid var(--lime); }
+.how-card-glow {
+  position:absolute; top:0; left:0; right:0; height:60px;
+  background:radial-gradient(ellipse at 50% 0%,rgba(0,212,170,0.08),transparent);
+  pointer-events:none;
+}
+.how-card-line {
+  position:absolute; bottom:0; left:0; right:0; height:2px;
+  transform:scaleX(0); transform-origin:left;
+  transition:transform .35s ease;
+}
+.how-card:hover .how-card-line { transform:scaleX(1); }
+.how-card-line-lime { background:linear-gradient(90deg,var(--lime),transparent); }
+.how-card-line-teal { background:linear-gradient(90deg,var(--teal),transparent); }
+.how-step-icon {
+  width:48px; height:48px; border-radius:var(--radius);
+  display:flex; align-items:center; justify-content:center;
+  margin-bottom:20px;
+}
+.how-step-lime {
+  background:var(--lime-mist);
+  border:1px solid var(--lime-line);
+}
+.how-step-teal {
+  background:var(--teal-mist);
+  border:1px solid var(--teal-line);
+  position:relative;
+}
+.how-step-n {
+  font-family:'Syne',sans-serif;
+  font-size:20px; font-weight:800; color:var(--lime);
+}
+.how-step-n-teal { color:var(--teal); }
+.how-step-title {
+  font-family:'Syne',sans-serif;
+  font-size:17px; font-weight:700;
+  color:var(--white); margin-bottom:10px;
+}
+.how-step-desc {
+  font-size:14px; color:var(--muted); line-height:1.7;
+}
+.how-connector {
+  display:flex; align-items:center;
+  justify-content:center; gap:8px;
+  margin-top:28px;
+}
+.how-connector-dot {
+  width:8px; height:8px;
+  border-radius:50%; flex-shrink:0;
+}
+.how-connector-line {
+  flex:1; max-width:200px; height:1px;
+}
+.how-connector-note {
+  text-align:center; font-size:14px;
+  color:var(--muted); margin-top:16px;
+}
+
+/* ── ROI BOX ── */
+.roi-box {
+  background:var(--ink-3);
+  border-left:3px solid var(--teal);
+  padding:18px 20px;
+  margin-bottom:28px;
+  border-radius:0 var(--radius) var(--radius) 0;
+}
+.roi-label {
+  font-family:'Syne',sans-serif;
+  font-size:10px; font-weight:700;
+  letter-spacing:0.18em; text-transform:uppercase;
+  color:var(--teal); margin-bottom:8px;
+}
+.roi-text {
+  font-size:14px; color:var(--silver); line-height:1.7;
+}
+
+/* ── PROOF NOTE ── */
+.proof-note {
+  margin-top:20px;
+  padding:16px 20px;
+  background:var(--ink-3);
+  border:1px solid var(--faint);
+  display:flex; align-items:flex-start;
+  gap:14px; border-radius:var(--radius);
+}
+.proof-note-icon { font-size:20px; flex-shrink:0; margin-top:2px; }
+.proof-note-text {
+  font-size:13px; color:var(--muted); line-height:1.7;
+}
+.proof-note-link {
+  color:var(--teal); font-weight:700;
+  text-decoration:none; margin-left:4px;
+  white-space:nowrap;
+}
+.proof-note-link:hover { color:var(--lime); }
+
+/* HOW IT WORKS GRID — desktop default already set above */
 
 /* ══════════════════════════════════════════
    RESPONSIVE — FULL MOBILE OVERHAUL
@@ -1174,6 +1361,13 @@ footer {
 
   /* HOW IT WORKS — inline grid override */
   .how-grid { grid-template-columns:1fr !important; }
+  .how-section { padding:64px 0; }
+  .how-card { padding:28px 20px; }
+  .how-connector { display:none; }
+  .how-connector-note { font-size:13px; }
+
+  /* PROOF NOTE */
+  .proof-note { flex-direction:column; gap:10px; }
 
   /* FORM */
   .form-section { padding:64px 0; }
@@ -1374,10 +1568,10 @@ footer {
   <div class="wrap">
     <div class="reveal">
       <div class="label">The Problem</div>
-      <h2 style="font-family:'Syne',sans-serif;font-size:clamp(32px,5.5vw,58px);font-weight:800;letter-spacing:-0.02em;line-height:1.05;max-width:680px;margin-top:16px;">
+      <h2 class="sec-h2-lg" style="max-width:680px;">
         Right Now, Someone in Your City Is Searching for Exactly What You Offer
       </h2>
-      <p style="font-size:16px;color:var(--muted);max-width:560px;line-height:1.7;margin-top:14px;">
+      <p class="sec-p-lg">
         They type it into Google. Your competitor's profile pops up — complete with photos, reviews, and a phone number. Yours doesn't appear at all. Who gets the call?
       </p>
     </div>
@@ -1412,11 +1606,9 @@ footer {
 <!-- ═══ STATS ═══ -->
 <section class="stats-section">
   <div class="wrap">
-    <div class="reveal" style="text-align:center;">
-      <div class="label" style="justify-content:center;">Why Google Maps Is Non-Negotiable</div>
-      <h2 style="font-family:'Syne',sans-serif;font-size:clamp(28px,4.5vw,48px);font-weight:800;letter-spacing:-0.01em;margin-top:14px;line-height:1.1;">
-        The Numbers Don't Lie
-      </h2>
+    <div class="reveal sec-center">
+      <div class="label">Why Google Maps Is Non-Negotiable</div>
+      <h2 class="sec-h2-sm">The Numbers Don't Lie</h2>
     </div>
     <div class="stats-grid reveal">
       <div class="stat-cell">
@@ -1432,7 +1624,7 @@ footer {
         <div class="stat-desc">more calls received by fully optimized profiles vs incomplete ones</div>
       </div>
       <div class="stat-cell">
-        <div class="stat-val" style="font-size:48px;" data-static="₦0">₦0</div>
+        <div class="stat-val" data-static="₦0">₦0</div>
         <div class="stat-desc">cost per lead from Google Maps — free traffic forever after setup</div>
       </div>
     </div>
@@ -1445,12 +1637,12 @@ footer {
     <div class="deliver-header reveal">
       <div>
         <div class="label">What You Get</div>
-        <h2 style="font-family:'Syne',sans-serif;font-size:clamp(32px,5vw,56px);font-weight:800;letter-spacing:-0.02em;line-height:1.05;margin-top:14px;">
+        <h2 class="sec-h2">
           Everything Done<br>For You. <span style="color:var(--lime);">In 72 Hours.</span>
         </h2>
       </div>
-      <div style="text-align:right;">
-        <p style="font-size:14px;color:var(--muted);line-height:1.7;max-width:280px;text-align:left;">
+      <div>
+        <p class="sec-p" style="max-width:280px;">
           We handle every single detail — you focus entirely on running your business.
         </p>
       </div>
@@ -1532,7 +1724,7 @@ footer {
     <div class="testi-intro reveal">
       <div>
         <div class="label">Real Results</div>
-        <h2 style="font-family:'Syne',sans-serif;font-size:clamp(30px,5vw,54px);font-weight:800;letter-spacing:-0.02em;line-height:1.05;margin-top:14px;">
+        <h2 class="sec-h2">
           Nigerian Businesses<br>Already <span style="color:var(--lime);">Winning on Google</span>
         </h2>
       </div>
@@ -1579,13 +1771,15 @@ footer {
     </div>
 
     <!-- PROOF SCREENSHOT NOTE -->
-    <div style="margin-top:20px;padding:16px 22px;background:var(--ink-3);border:1px solid var(--faint);display:flex;align-items:center;gap:14px;border-radius:var(--radius);" class="reveal">
-      <span style="font-size:20px;flex-shrink:0;">📸</span>
-      <p style="font-size:13px;color:var(--muted);line-height:1.6;">
+    <div class="proof-note reveal">
+      <span class="proof-note-icon">📸</span>
+      <p class="proof-note-text">
         <strong style="color:var(--silver);">Want to see real proof?</strong> We have actual Google Maps before/after screenshots and WhatsApp chat screenshots from real clients. Message us on WhatsApp and we'll send them to you instantly — no obligation.
-        <a href="https://wa.me/2349052409397?text=Hello%2C%20I%27d%20like%20to%20see%20proof%20of%20your%20Google%20Business%20Profile%20results" target="_blank" rel="noopener" style="color:var(--teal);font-weight:700;text-decoration:none;margin-left:6px;">Request proof screenshots →</a>
+        <a href="https://wa.me/2349052409397?text=Hello%2C%20I%27d%20like%20to%20see%20proof%20of%20your%20Google%20Business%20Profile%20results" target="_blank" rel="noopener" class="proof-note-link">Request proof screenshots →</a>
       </p>
     </div>
+
+    <div class="result-strip reveal">
       <div class="result-card">
         <div class="result-num">+320%</div>
         <div class="result-label">Average increase in profile views within 30 days of setup</div>
@@ -1599,18 +1793,19 @@ footer {
         <div class="result-label">Ongoing cost — Google Maps traffic is permanently free after setup</div>
       </div>
     </div>
+
   </div>
 </section>
 
 <!-- ═══ PRICING ═══ -->
 <section class="pricing-section">
   <div class="wrap">
-    <div class="reveal" style="text-align:center;">
-      <div class="label" style="justify-content:center;">Simple Pricing</div>
-      <h2 style="font-family:'Syne',sans-serif;font-size:clamp(32px,5.5vw,62px);font-weight:800;letter-spacing:-0.02em;line-height:1.05;margin-top:16px;">
+    <div class="reveal sec-center">
+      <div class="label">Simple Pricing</div>
+      <h2 class="sec-h2-lg">
         One Investment.<br><span style="color:var(--lime);">Leads Forever.</span>
       </h2>
-      <p style="font-size:16px;color:var(--muted);max-width:480px;margin:14px auto 0;line-height:1.7;">
+      <p class="sec-p" style="max-width:480px;margin-left:auto;margin-right:auto;">
         Pay once, rank on Google Maps permanently. No subscriptions. No hidden fees. Zero monthly cost.
       </p>
     </div>
@@ -1633,10 +1828,10 @@ footer {
           Regular price: <s>₦75,000</s> — <span>Save ₦25,000 this month only</span>
         </div>
 
-        <!-- ROI ANCHOR — kills price resistance -->
-        <div style="background:var(--ink-3);border-left:3px solid var(--teal);padding:18px 20px;margin-bottom:28px;border-radius:0 var(--radius) var(--radius) 0;">
-          <div style="font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--teal);margin-bottom:8px;">Think About This</div>
-          <p style="font-size:14px;color:var(--silver);line-height:1.7;">
+        <!-- ROI ANCHOR -->
+        <div class="roi-box">
+          <div class="roi-label">Think About This</div>
+          <p class="roi-text">
             A single new customer from Google Maps could be worth <strong style="color:var(--white);">₦50,000 — ₦500,000</strong> to your business depending on what you sell. This setup pays for itself the very <em style="color:var(--lime);">first time</em> someone finds you. Every customer after that is pure profit — for <strong style="color:var(--white);">free, forever.</strong>
           </p>
         </div>
@@ -1685,59 +1880,49 @@ footer {
 </section>
 
 <!-- ═══ HOW IT WORKS ═══ -->
-<section style="padding:100px 0;background:var(--ink-2);border-top:1px solid var(--faint);position:relative;overflow:hidden;">
-  <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:400px;background:radial-gradient(ellipse,rgba(0,212,170,0.05),transparent 70%);pointer-events:none;"></div>
+<section class="how-section">
+  <div class="how-glow"></div>
   <div class="wrap">
-    <div class="reveal" style="text-align:center;">
-      <div class="label" style="justify-content:center;">The Process</div>
-      <h2 style="font-family:'Syne',sans-serif;font-size:clamp(30px,5vw,54px);font-weight:800;letter-spacing:-0.02em;line-height:1.05;margin-top:14px;">
+    <div class="reveal sec-center">
+      <div class="label">The Process</div>
+      <h2 class="sec-h2">
         Simple. Fast. <span style="color:var(--teal);">Done For You.</span>
       </h2>
-      <p style="font-size:15px;color:var(--muted);max-width:480px;margin:14px auto 0;line-height:1.7;">
+      <p class="sec-p" style="max-width:480px;margin-left:auto;margin-right:auto;">
         Getting your business on Google takes just 3 steps on your end. We handle everything else.
       </p>
     </div>
 
-    <div class="how-grid reveal" style="display:grid;gap:3px;background:var(--faint);margin-top:52px;">
-      <!-- Step 1 -->
-      <div style="background:var(--ink-3);padding:40px 32px;position:relative;overflow:hidden;transition:background .2s;" onmouseenter="this.style.background='var(--ink-4)'" onmouseleave="this.style.background='var(--ink-3)'">
-        <div style="width:48px;height:48px;border-radius:var(--radius);background:var(--lime-mist);border:1px solid var(--lime-line);display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
-          <span style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--lime);">01</span>
-        </div>
-        <div style="font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--white);margin-bottom:10px;">Submit Your Form</div>
-        <div style="font-size:14px;color:var(--muted);line-height:1.7;">Fill in your business details in under 2 minutes. No payment yet — just tell us about your business and your city.</div>
-        <div style="position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--lime),transparent);"></div>
+    <div class="how-grid reveal">
+      <div class="how-card how-card-lime">
+        <div class="how-step-icon how-step-lime"><span class="how-step-n">01</span></div>
+        <div class="how-step-title">Submit Your Form</div>
+        <div class="how-step-desc">Fill in your business details in under 2 minutes. No payment yet — just tell us about your business and your city.</div>
+        <div class="how-card-line how-card-line-lime"></div>
       </div>
-      <!-- Step 2 -->
-      <div style="background:var(--ink-3);padding:40px 32px;position:relative;overflow:hidden;transition:background .2s;border-top:3px solid var(--teal);" onmouseenter="this.style.background='var(--ink-4)'" onmouseleave="this.style.background='var(--ink-3)'">
-        <div style="position:absolute;top:0;left:0;right:0;height:60px;background:radial-gradient(ellipse at 50% 0%,rgba(0,212,170,0.08),transparent);pointer-events:none;"></div>
-        <div style="width:48px;height:48px;border-radius:var(--radius);background:var(--teal-mist);border:1px solid var(--teal-line);display:flex;align-items:center;justify-content:center;margin-bottom:20px;position:relative;">
-          <span style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--teal);">02</span>
-        </div>
-        <div style="font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--white);margin-bottom:10px;">Confirm & Pay</div>
-        <div style="font-size:14px;color:var(--muted);line-height:1.7;">We WhatsApp you within 2 hours to confirm your slot. Make your ₦50,000 payment — or split ₦30k now, ₦20k on delivery — and we begin.</div>
-        <div style="position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--teal),transparent);"></div>
+      <div class="how-card how-card-teal">
+        <div class="how-card-glow"></div>
+        <div class="how-step-icon how-step-teal"><span class="how-step-n how-step-n-teal">02</span></div>
+        <div class="how-step-title">Confirm & Pay</div>
+        <div class="how-step-desc">We WhatsApp you within 2 hours to confirm your slot. Make your ₦50,000 payment — or split ₦30k now, ₦20k on delivery — and we begin.</div>
+        <div class="how-card-line how-card-line-teal"></div>
       </div>
-      <!-- Step 3 -->
-      <div style="background:var(--ink-3);padding:40px 32px;position:relative;overflow:hidden;transition:background .2s;" onmouseenter="this.style.background='var(--ink-4)'" onmouseleave="this.style.background='var(--ink-3)'">
-        <div style="width:48px;height:48px;border-radius:var(--radius);background:var(--lime-mist);border:1px solid var(--lime-line);display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
-          <span style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--lime);">03</span>
-        </div>
-        <div style="font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--white);margin-bottom:10px;">Go Live in 72 Hours</div>
-        <div style="font-size:14px;color:var(--muted);line-height:1.7;">We do all the work. Your fully optimized Google Business Profile goes live on Maps with a before/after report sent to your WhatsApp.</div>
-        <div style="position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--lime),transparent);"></div>
+      <div class="how-card how-card-lime">
+        <div class="how-step-icon how-step-lime"><span class="how-step-n">03</span></div>
+        <div class="how-step-title">Go Live in 72 Hours</div>
+        <div class="how-step-desc">We do all the work. Your fully optimized Google Business Profile goes live on Maps with a before/after report sent to your WhatsApp.</div>
+        <div class="how-card-line how-card-line-lime"></div>
       </div>
     </div>
 
-    <!-- Connector line visual -->
-    <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:28px;" class="reveal">
-      <div style="width:8px;height:8px;border-radius:50%;background:var(--lime);"></div>
-      <div style="flex:1;max-width:200px;height:1px;background:linear-gradient(90deg,var(--lime),var(--teal));"></div>
-      <div style="width:8px;height:8px;border-radius:50%;background:var(--teal);"></div>
-      <div style="flex:1;max-width:200px;height:1px;background:linear-gradient(90deg,var(--teal),var(--lime));"></div>
-      <div style="width:8px;height:8px;border-radius:50%;background:var(--lime);"></div>
+    <div class="how-connector reveal">
+      <div class="how-connector-dot" style="background:var(--lime);"></div>
+      <div class="how-connector-line" style="background:linear-gradient(90deg,var(--lime),var(--teal));"></div>
+      <div class="how-connector-dot" style="background:var(--teal);"></div>
+      <div class="how-connector-line" style="background:linear-gradient(90deg,var(--teal),var(--lime));"></div>
+      <div class="how-connector-dot" style="background:var(--lime);"></div>
     </div>
-    <p style="text-align:center;font-size:14px;color:var(--muted);margin-top:16px;" class="reveal">That's it. No technical skills needed. No stress. We handle everything — you just receive the results.</p>
+    <p class="how-connector-note reveal">That's it. No technical skills needed. No stress. We handle everything — you just receive the results.</p>
   </div>
 </section>
 
@@ -1877,11 +2062,9 @@ footer {
 <!-- ═══ FAQ ═══ -->
 <section class="faq-section">
   <div class="wrap-sm">
-    <div class="reveal" style="text-align:center;">
-      <div class="label" style="justify-content:center;">FAQ</div>
-      <h2 style="font-family:'Syne',sans-serif;font-size:clamp(30px,5vw,52px);font-weight:800;letter-spacing:-0.01em;line-height:1.1;margin-top:14px;">
-        Every Question Answered
-      </h2>
+    <div class="reveal sec-center">
+      <div class="label">FAQ</div>
+      <h2 class="sec-h2-sm">Every Question Answered</h2>
     </div>
 
     <div class="faq-list reveal">
